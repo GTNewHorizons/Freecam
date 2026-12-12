@@ -61,6 +61,12 @@ public class CameraEntity extends EntityPlayer {
         return new ChunkCoordinates(0, 0, 0);
     }
 
+    private void updateChunkCoords() {
+        chunkCoordX = MathHelper.floor_double(posX / 16.0D);
+        chunkCoordY = MathHelper.floor_double(posY / 16.0D);
+        chunkCoordZ = MathHelper.floor_double(posZ / 16.0D);
+    }
+
     @Override
     public void setPosition(double x, double y, double z) {
         posX = x;
@@ -69,6 +75,7 @@ public class CameraEntity extends EntityPlayer {
         float hw = width / 2.0F;
         float hh = height / 2.0F;
         boundingBox.setBounds(x - hw, y - hh, z - hw, x + hw, y + hh, z + hw);
+        updateChunkCoords();
     }
 
     @Override
@@ -82,6 +89,7 @@ public class CameraEntity extends EntityPlayer {
         prevRotationYaw = rotationYaw;
         prevRotationPitch = rotationPitch;
         prevRotationYawHead = rotationYawHead;
+        updateChunkCoords();
     }
 
     // Max distance moved per collision sub-step. Smaller than the hitbox so a fast camera cannot
@@ -109,6 +117,7 @@ public class CameraEntity extends EntityPlayer {
         for (int i = 0; i < steps; i++) {
             moveStep(sx, sy, sz);
         }
+        updateChunkCoords();
     }
 
     private void moveStep(double dx, double dy, double dz) {
