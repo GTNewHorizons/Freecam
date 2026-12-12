@@ -22,7 +22,7 @@ public enum Mixins implements IMixins {
         .addClientMixins("waila.MixinOverlayRenderer")
         .addRequiredMod(TargetedMod.WAILA)),
     THAUMCRAFT(new MixinBuilder().setPhase(Phase.LATE)
-        .addClientMixins("thaumcraft.MixinRenderEventHandler")
+        .addClientMixins("thaumcraft.MixinRenderEventHandler", "thaumcraft.MixinParticleEngine")
         .addRequiredMod(TargetedMod.THAUMCRAFT)),
     HOLOINVENTORY(new MixinBuilder().setPhase(Phase.LATE)
         .addClientMixins("holoinventory.MixinRenderer")
